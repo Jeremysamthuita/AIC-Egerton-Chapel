@@ -166,7 +166,7 @@ export const handler = async event => {
     const password = Buffer.from(`${shortcode}${passkey}${timestamp}`).toString("base64");
     const callbackUrl = new URL(
       `/.netlify/functions/mpesa-callback/${process.env.DARAJA_CALLBACK_SECRET}`,
-      process.env.URL || "https://aicegertonchapel.netlify.app"
+      process.env.URL || "https://aicegertonchapel.org"
     ).toString();
     const stkResponse = await fetch(`${base}/mpesa/stkpush/v1/processrequest`, {
       method: "POST",

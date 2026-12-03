@@ -4,3 +4,8 @@ node_modules
 .netlify
 PageSpeed Insights*
 *.download
+
+news/
+news.html
+news-index.json
+news-feed.xml

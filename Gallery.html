@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 1. Encoding & viewport FIRST (browsers need this in first 1024 bytes) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 2. Speed: preconnect to every origin you will hit -->
+  <link rel="preconnect" href="https://cdn.contentful.com">
+  <link rel="preconnect" href="https://images.ctfassets.net">
+  <link rel="preconnect" href="https://assets.ctfassets.net">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://tdtvktdqtkfdvucqlzlg.supabase.co">
+  <link rel="preconnect" href="https://www.google.com">
+  <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
+
+  <!-- 3. Preload content snapshot (single biggest speed win) -->
+  <link rel="preload" href="/content-snapshot.json" as="fetch" crossorigin>
+  <script defer src="/assets/js/content/content-bootstrap.js"></script>
+
+  <!-- 4. Primary SEO -->
+  <title>Moments Captured - AIC Egerton Chapel</title>
+  <meta name="description" content="Explore captured moments, worship highlights, fellowships, and church life memories from AIC Egerton Chapel.">
+  <link rel="canonical" href="https://aicegertonchapel.org/gallery.html">
+  <meta name="robots" content="index,follow">
+
+  <!-- 5. Content freshness -->
+  <meta name="content-version" content="6ab1c28bb250c9a17fd386f45797df6b62f6333f519ba510572394467d3e4813">
+  <meta name="content-generated-at" content="2026-11-19T19:25:31.108Z">
+
+  <!-- 6. Icons / PWA -->
+  <link rel="icon" type="image/jpeg" href="/church%20banner.jpg">
+  <link rel="apple-touch-icon" href="/logo.jpg">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- 7. Open Graph (Facebook, WhatsApp, LinkedIn, Telegram) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AIC Egerton Chapel">
+  <meta property="og:locale" content="en_KE">
+  <meta property="og:url" content="https://aicegertonchapel.org/gallery.html">
+  <meta property="og:title" content="Moments Captured - AIC Egerton Chapel">
+  <meta property="og:description" content="Explore captured moments, worship highlights, fellowships, and church life memories from AIC Egerton Chapel.">
+  <meta property="og:image" content="https://aicegertonchapel.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moments Captured - AIC Egerton Chapel">
+  <meta property="og:image:type" content="image/jpeg">
+
+  <!-- 8. Twitter / X (falls back to OG, but explicit = better rendering) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moments Captured - AIC Egerton Chapel">
+  <meta name="twitter:description" content="Explore captured moments, worship highlights, fellowships, and church life memories from AIC Egerton Chapel.">
+  <meta name="twitter:image" content="https://aicegertonchapel.org/images/og/gallery.jpg">
+  <meta name="twitter:image:alt" content="Moments Captured - AIC Egerton Chapel">
+
+  <!-- 9. Stylesheets: base first, then nav, then page -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site-chrome.css">
+  <link rel="stylesheet" href="/nav-modern.css">
+  <style>
+        /* ===== GALLERY SPECIFIC STYLES ===== */
+        
+        /* Hero Section */
+        .gallery-hero {
+            position: relative;
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(128, 26, 26, 0.85), rgba(26, 26, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: #fff;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-hero-content {
+            max-width: 800px;
+            z-index: 2;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .gallery-hero h1 {
+            font-family: var(--aic-font-display);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--aic-gold);
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            letter-spacing: -0.02em;
+        }
+
+        .gallery-hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #f8f9fa;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+
+        /* Masonry Parallax Gallery Layout */
+        .gallery-section {
+            padding: 2rem 1rem 6rem;
+            background: var(--aic-bg);
+            overflow: hidden;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: start;
+            min-height: 50vh;
+        }
+
+        .gallery-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            will-change: transform;
+            transition: transform 0.1s linear;
+        }
+
+        /* Gallery Item Card */
+        .gallery-item {
+            position: relative;
+            border-radius: var(--aic-r-lg);
+            overflow: hidden;
+            box-shadow: var(--aic-shadow-md);
+            background: #fff;
+            aspect-ratio: 3/4;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            box-shadow: var(--aic-shadow-xl);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Overlay for actions */
+        .gallery-actions {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 1rem;
+            gap: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-actions {
+            opacity: 1;
+        }
+
+        /* Icon-only buttons */
+        .action-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.2s ease, color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.2);
+            color: var(--aic-gold);
+        }
+
+        .action-btn.liked {
+            color: #ff4757;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            inset: 0;
+            background: rgba(15, 13, 20, 0.95);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .lightbox.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: var(--aic-r-md);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--aic-gold);
+        }
+
+        /* Loading State */
+        .loading-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--aic-muted);
+            grid-column: 1 / -1;
+        }
+        .loading-spinner {
+            border: 4px solid rgba(0,0,0,0.1);
+            border-left-color: var(--aic-purple);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== RESPONSIVE (MAINTAINING 3 COLUMNS ON MOBILE) ===== */
+        
+        @media (max-width: 1100px) {
+            .gallery-container { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+            .gallery-column { gap: 1rem; }
+            .gallery-column:nth-child(4) { display: none; } /* Hide 4th col */
+        }
+
+        @media (max-width: 768px) {
+            .gallery-hero { min-height: 40vh; padding: 3rem 1rem; }
+            .gallery-section { padding: 1rem 0.5rem 4rem; }
+            
+            /* Maintain 3 columns on tablets */
+            .gallery-container { 
+                grid-template-columns: repeat(3, 1fr); 
+                gap: 4px;
+            }
+            .gallery-column { gap: 4px; }
+            .gallery-column:nth-child(3) { display: flex; } /* Ensure 3rd col is visible */
+            .gallery-column:nth-child(4) { display: none; } /* Hide 4th col */
+            
+            .gallery-item { border-radius: var(--aic-r-sm); }
+            .gallery-actions { padding: 0.5rem; gap: 0.5rem; opacity: 1; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 40%); } 
+            .action-btn { font-size: 1rem; padding: 0.25rem; }
+        }
+
+        @media (max-width: 480px) {
+            /* Still maintain 3 columns on very small phones */
+            .gallery-container { 
+                grid-template-columns: repeat(3, 1fr); 
+                gap: 3px;
+            }
+            .gallery-column { gap: 3px; }
+            .gallery-column:nth-child(3) { display: flex; }
+            .gallery-column:nth-child(4) { display: none; }
+            .gallery-actions { padding: 0.25rem; gap: 0.25rem; }
+            .action-btn { font-size: 0.85rem; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+  </style>
+
+  <!-- 10. Scripts: all deferred -->
+  <script src="/nav-modern.js" defer></script>
+</head>
+<body>
+    <a href="#main" class="aic-skip-link">Skip to content</a>
+    <!--CHROME:HEADER:START-->
+    <header class="site-header">
+      <div class="container">
+        <a class="logo" href="/index.html" aria-label="AIC Egerton Chapel — home">
+          <img class="logo1" src="/logo.jpg" alt="" width="46" height="46">
+          <span class="church-name">AIC EGERTON CHAPEL</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="https://ecschools.netlify.app" target="_blank" rel="noopener noreferrer">Academy</a></li>
+            <li><a href="/sermons.html">Sermons</a></li>
+            <li><a href="/ministries.html">Ministries</a></li>
+            <li><a href="/projects.html">Projects</a></li>
+            <li><a href="/gallery.html" class="active" aria-current="page">Gallery</a></li>
+            <li><a href="/news.html">News</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a class="donate-btn" href="/give.html" data-open-donate><i class="fas fa-donate" aria-hidden="true"></i> Donate</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!--CHROME:HEADER:END-->
+
+    <main id="main">
+        <!-- Hero Section -->
+        <section class="gallery-hero">
+            <div class="gallery-hero-content">
+                <h1>Moments Captured</h1>
+                <p>A visual journey through our worship, fellowship, and community outreach at AIC Egerton Chapel.</p>
+            </div>
+        </section>
+
+        <!-- Parallax Gallery -->
+        <section class="gallery-section">
+            <div class="gallery-container" id="gallery-container">
+                <!-- Loading state while fetching from Contentful -->
+                <div class="loading-state" id="gallery-loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading moments...</p>
+                </div>
+                
+                <!-- JS will inject the images into these 4 columns -->
+                <div class="gallery-column" id="col1"></div>
+                <div class="gallery-column" id="col2"></div>
+                <div class="gallery-column" id="col3"></div>
+                <div class="gallery-column" id="col4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <img src="" id="lightbox-img" alt="Preview">
+        </div>
+    </div>
+
+    <!--CHROME:FOOTER:START-->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-col footer-about">
+          <h4>About Us</h4>
+          <p>AIC Egerton Chapel is a vibrant community of believers dedicated to worship, spiritual growth, and serving others.</p>
+          <div class="footer-social">
+            <h4>Follow us</h4>
+            <div class="social-icons">
+              <a href="https://www.youtube.com/@aicegertonchapel" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+              <a href="https://www.facebook.com/@aicegertonchapel" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+              <a href="https://www.tiktok.com/@aicegertonchapel" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-col footer-links">
+          <h4>Quick Links</h4>
+          <ul class="quick-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/sermons.html">Sermons</a></li>
+            <li><a href="/ministries.html">Ministries</a></li>
+            <li><a href="/projects.html">Projects</a></li>
+            <li><a href="/live.html">Live Stream</a></li>
+            <li><a href="/prayer-wall.html">Prayer Wall</a></li>
+            <li><a href="/give.html">Give</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-services">
+          <h4>Service Times</h4>
+          <div class="footer-service-times" data-service-times>
+            <!--CONTENT:SERVICE_TIMES:START-->
+            <p><strong>Sunday</strong><br>Main Worship Service — 8:00 AM – 12:00 PM EAT</p>
+            <p><strong>Wednesday</strong><br>Mid-Week Prayer — 5:30 PM – 7:00 PM EAT</p>
+            <p><strong>Friday</strong><br>Youth Fellowship — 6:00 PM – 8:00 PM EAT</p>
+            <!--CONTENT:SERVICE_TIMES:END-->
+          </div>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <p>Egerton University, Njoro, Kenya</p>
+          <p><a href="tel:+254799522418">+254 799 522 418</a></p>
+          <p><a href="mailto:aicegertonchapel@gmail.com">aicegertonchapel@gmail.com</a></p>
+          <p><a href="https://wa.me/254799522418" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+          <div class="footer-map">
+            <h4>Find us</h4>
+            <div class="map-facade">
+              <iframe class="map-facade__frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7356577284563!2d35.94114277582281!3d-0.3688216353133254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182987bf970d254d%3A0x385834a695a103c7!2sA.I.C%20Egerton%20Chapel!5e0!3m2!1sen!2ske!4v1793572628423!5m2!1sen!2ske" title="Map showing AIC Egerton Chapel, Njoro, Kenya" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <a class="btn-get-directions btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=-0.3688216353133254%2C35.94114277582281" target="_blank" rel="noopener noreferrer">Get directions</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© <span id="copyrightYear"></span> AIC Egerton Chapel. All rights reserved. <a href="/privacy.html">Privacy</a> · <a href="/accessibility.html">Accessibility</a></p>
+        <p class="site-attribution">Website maintained and developed by Eng. Jeremiah Thuita (Dip CE, BSC CS).</p>
+      </div>
+    </footer>
+    <!--CHROME:FOOTER:END-->
+    
+    <script src="/site-config.js"></script>
+    <script src="/assets/js/site-chrome.js"></script>
+    
+    <script>
+        document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const loadingState = document.getElementById('gallery-loading');
+            const columns = [
+                document.getElementById('col1'),
+                document.getElementById('col2'),
+                document.getElementById('col3'),
+                document.getElementById('col4')
+            ];
+
+            // 1. CONFIGURATION (Direct Contentful API)
+            // If site-config.js provides these, we use them. Otherwise, use the standard values.
+            const config = window.AIC_SITE_CONFIG?.contentful || {};
+            const spaceId = config.spaceId || 'em08252vzuh6'; 
+            const environment = config.environment || 'Church-Website';
+            const deliveryToken = config.deliveryToken || 'ooQsmSp49pSYFtEwn52S4U_sdjD6Tojr7KCTnWHPO8I'; // Ensure this is correct if not in config
+
+            try {
+                // 2. FETCH DIRECTLY FROM CONTENTFUL CDN
+                const url = `https://cdn.contentful.com/spaces/${spaceId}/environments/${environment}/entries?content_type=galleryImage&access_token=${deliveryToken}&include=2`;
+                const response = await fetch(url);
+                
+                if (!response.ok) throw new Error('Failed to fetch from Contentful');
+                const data = await response.json();
+                
+                // Remove loading spinner
+                loadingState.remove();
+
+                if (!data.items || data.items.length === 0) {
+                    document.getElementById('gallery-container').innerHTML = '<p style="text-align:center; width:100%; padding:2rem; color: #555; grid-column: 1 / -1;">No photos available yet. Please publish images in Contentful.</p>';
+                    return;
+                }
+
+                // 3. EXTRACT IMAGE URLs FROM CONTENTFUL ASSETS
+                const assets = data.includes?.Asset || [];
+                const imageUrls = [];
+
+                data.items.forEach(item => {
+                    const imageField = item.fields?.image || item.fields?.imageUrl;
+                    if (!imageField) return;
+
+                    if (typeof imageField === 'string') {
+                        // Direct URL field
+                        imageUrls.push(imageField);
+                    } else if (imageField.sys?.id) {
+                        // Linked Asset field
+                        const asset = assets.find(a => a.sys.id === imageField.sys.id);
+                        if (asset?.fields?.file?.url) {
+                            let rawUrl = asset.fields.file.url;
+                            if (rawUrl.startsWith('//')) rawUrl = 'https:' + rawUrl;
+                            imageUrls.push(rawUrl);
+                        }
+                    }
+                });
+
+                // 4. DISTRIBUTE IMAGES INTO COLUMNS
+                imageUrls.forEach((src, index) => {
+                    const colIndex = index % 4;
+                    const filename = src.split('/').pop().split('?')[0] || 'church-photo.jpg';
+                    
+                    const card = document.createElement('div');
+                    card.className = 'gallery-item';
+                    card.innerHTML = `
+                        <img src="${src}" alt="AIC Egerton Chapel Gallery Image" loading="lazy">
+                        <div class="gallery-actions">
+                            <button class="action-btn like-btn" onclick="toggleLike(this)" title="Like">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <button class="action-btn" onclick="openLightbox('${src}')" title="Preview">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+                            <a href="${src}" download="${filename}" class="action-btn" title="Download" target="_blank">
+                                <i class="fa-solid fa-download"></i>
+                            </a>
+                            <button class="action-btn" onclick="shareImage('${src}')" title="Share">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    columns[colIndex].appendChild(card);
+                });
+
+                // 5. PARALLAX SCROLLING EFFECT
+                const col1 = document.getElementById('col1');
+                const col2 = document.getElementById('col2');
+                const col3 = document.getElementById('col3');
+                const col4 = document.getElementById('col4');
+
+                window.addEventListener('scroll', () => {
+                    const scrollY = window.scrollY;
+                    if (window.innerWidth > 768) {
+                        col1.style.transform = `translateY(${scrollY * -0.15}px)`;
+                        col2.style.transform = `translateY(${scrollY * 0.15}px)`;
+                        col3.style.transform = `translateY(${scrollY * -0.15}px)`;
+                        col4.style.transform = `translateY(${scrollY * 0.15}px)`;
+                    } else {
+                        col1.style.transform = 'none';
+                        col2.style.transform = 'none';
+                        col3.style.transform = 'none';
+                        col4.style.transform = 'none';
+                    }
+                });
+
+            } catch (error) {
+                console.error('Failed to load gallery:', error);
+                loadingState.innerHTML = '<p style="color: #d9534f; grid-column: 1 / -1; text-align: center;">Failed to load photos. Please check your Contentful setup.</p>';
+            }
+        });
+
+        // ==========================================
+        // FUNCTIONALITY
+        // ==========================================
+        window.toggleLike = function(btn) {
+            btn.classList.toggle('liked');
+            const icon = btn.querySelector('i');
+            if (btn.classList.contains('liked')) {
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid');
+            } else {
+                icon.classList.remove('fa-solid');
+                icon.classList.add('fa-regular');
+            }
+        };
+
+        window.openLightbox = function(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        };
+
+        window.closeLightbox = function() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+
+        window.shareImage = function(src) {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'AIC Egerton Chapel Moments',
+                    text: 'Check out this moment captured at AIC Egerton Chapel!',
+                    url: src
+                }).catch(console.error);
+            } else {
+                navigator.clipboard.writeText(src);
+                alert('Image link copied to clipboard!');
+            }
+        };
+    </script>
+</body>
+</html>

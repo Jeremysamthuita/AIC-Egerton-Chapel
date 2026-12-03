@@ -101,7 +101,7 @@ export function emptyFeed(siteUrl) {
 }
 
 export const handler = async () => {
-  const siteUrl = (process.env.URL || "https://aicegertonchapel.netlify.app").replace(/\/+$/, "");
+  const siteUrl = (process.env.URL || "https://aicegertonchapel.org").replace(/\/+$/, "");
   let xml = emptyFeed(siteUrl);
   try {
     const sermons = await loadEntries();

@@ -1,42 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="preload" href="/content-snapshot.json" as="fetch" crossorigin>
-    <link rel="stylesheet" href="/site-chrome.css">
-    <link rel="preconnect" href="https://cdn.contentful.com">
-    <link rel="preconnect" href="https://images.ctfassets.net">
-    <link rel="preconnect" href="https://assets.ctfassets.net">
-    <link rel="preconnect" href="https://tdtvktdqtkfdvucqlzlg.supabase.co">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <meta name="content-version" content="6ab1c28bb250c9a17fd386f45797df6b62f6333f519ba510572394467d3e4813">
-    <meta name="google-site-verification" content="oYx6eEhFulL8v5voua_tfL8rLavXsvbUtuv3O4DODOg" />
-    <meta name="content-generated-at" content="2026-11-19T19:25:31.108Z">
-    <script defer src="/assets/js/content/content-bootstrap.js"></script>
-    <link rel="preconnect" href="https://www.google.com">
-    <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
-    <meta charset="UTF-8">
-    <meta name="description" content="Welcome to AIC Egerton Chapel – a place of worship, spiritual growth, and fellowship. Join us for uplifting sermons, ministries, and community service.">
-    <meta name="google-site-verification" content="jSX6MHsPyuaZg6XkJBf1dORf4jXHfMTlhi5baXB20LU" />
-    <meta name="google-site-verification" content="r1T1LaHxRaYcuvq9FE11a90tje9TwBYHY735uXCMsdw" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="AIC Egerton Chapel, Christian Church Kenya, Sermons, Ministries, Worship, Fellowship, Egerton University">
-    <meta name="author" content="Eng. Jeremiah Thuita and AIC Egerton Chapel Team">
-    <!-- Open Graph Meta Tags for Netlify Preview -->
-    <meta property="og:image" content="https://aicegertonchapel.org/favicon.ico">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="AIC Egerton Chapel">
-    <meta property="og:description" content="Join us for worship, spiritual growth, and fellowship. Experience uplifting sermons, ministries, and community service.">
-    <title>AIC EGERTON CHAPEL </title>
-    <link rel="canonical" href="https://aicegertonchapel.org/">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="/nav-modern.css">
-    <link rel="stylesheet" href="/sermon-cards.css">
-    <link rel="stylesheet" href="/home-modern.css">
-    <link rel="stylesheet" href="/home-modern.css">
-    <link rel="stylesheet" href="/sermon-card-actions.css">
-    <style>
+  <!-- 1. Encoding & viewport FIRST (browsers need this in first 1024 bytes) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 2. Speed: preconnect to every origin you will hit -->
+  <link rel="preconnect" href="https://cdn.contentful.com">
+  <link rel="preconnect" href="https://images.ctfassets.net">
+  <link rel="preconnect" href="https://assets.ctfassets.net">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://tdtvktdqtkfdvucqlzlg.supabase.co">
+  <link rel="preconnect" href="https://www.google.com">
+  <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
+
+  <!-- 3. Preload content snapshot (single biggest speed win) -->
+  <link rel="preload" href="/content-snapshot.json" as="fetch" crossorigin>
+  <script defer src="/assets/js/content/content-bootstrap.js"></script>
+
+  <!-- 4. Primary SEO & Verification -->
+  <title>AIC EGERTON CHAPEL </title>
+  <meta name="description" content="Welcome to AIC Egerton Chapel – a place of worship, spiritual growth, and fellowship. Join us for uplifting sermons, ministries, and community service.">
+  <meta name="keywords" content="AIC Egerton Chapel, Christian Church Kenya, Sermons, Ministries, Worship, Fellowship, Egerton University">
+  <meta name="author" content="Eng. Jeremiah Thuita and AIC Egerton Chapel Team">
+  <link rel="canonical" href="https://aicegertonchapel.org/">
+  <meta name="robots" content="index,follow">
+  <meta name="google-site-verification" content="oYx6eEhFulL8v5voua_tfL8rLavXsvbUtuv3O4DODOg" />
+  <meta name="google-site-verification" content="jSX6MHsPyuaZg6XkJBf1dORf4jXHfMTlhi5baXB20LU" />
+  <meta name="google-site-verification" content="r1T1LaHxRaYcuvq9FE11a90tje9TwBYHY735uXCMsdw" />
+
+  <!-- 5. Content freshness -->
+  <meta name="content-version" content="6ab1c28bb250c9a17fd386f45797df6b62f6333f519ba510572394467d3e4813">
+  <meta name="content-generated-at" content="2026-11-19T19:25:31.108Z">
+
+  <!-- 6. Icons / PWA -->
+  <link rel="icon" type="image/x-icon" href="/church banner.jpg">
+  <link rel="apple-touch-icon" href="/logo.jpg">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- 7. Open Graph (Facebook, WhatsApp, LinkedIn, Telegram) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AIC Egerton Chapel">
+  <meta property="og:locale" content="en_KE">
+  <meta property="og:url" content="https://aicegertonchapel.org/">
+  <meta property="og:title" content="AIC Egerton Chapel | Church at Egerton University, Njoro, Kenya.">
+  <meta property="og:description" content="Join us for worship, spiritual growth, and fellowship. Experience uplifting sermons, ministries, and community service.">
+  <meta property="og:image" content="https://aicegertonchapel.org/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIC Egerton Chapel | Church at Egerton University, Njoro, Kenya.">
+  <meta property="og:image:type" content="image/jpeg">
+
+  <!-- 8. Twitter / X (falls back to OG, but explicit = better rendering) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AIC Egerton Chapel | Church at Egerton University, Njoro, Kenya.">
+  <meta name="twitter:description" content="Join us for worship, spiritual growth, and fellowship. Experience uplifting sermons, ministries, and community service.">
+  <meta name="twitter:image" content="https://aicegertonchapel.org/church banner.jpg">
+  <meta name="twitter:image:alt" content="AIC Egerton Chapel | Church at Egerton University, Njoro, Kenya.">
+
+  <!-- 9. Stylesheets: base first, then nav, then page -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site-chrome.css">
+  <link rel="stylesheet" href="/nav-modern.css">
+  <link rel="stylesheet" href="/sermon-cards.css">
+  <link rel="stylesheet" href="/home-modern.css">
+  <link rel="stylesheet" href="/sermon-card-actions.css">
+  <link rel="stylesheet" href="/hero-showcase.css">
+
+  <!-- 10. Page Styles -->
+  <style>
         /* Global Styles */
         * {
             margin: 0;
@@ -1467,11 +1502,14 @@
         scroll-snap-align: none !important;
     }
 }
-    </style>
-    <script defer src="/assets/js/content/content-bootstrap.js"></script>
-    <script src="/home-modern.js" defer></script>
-    <script src="/nav-modern.js" defer></script>
-    <script type="application/ld+json">
+  </style>
+
+  <!-- 11. Scripts: all deferred -->
+  <script src="/home-modern.js" defer></script>
+  <script src="/nav-modern.js" defer></script>
+
+  <!-- 12. Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "Church",
@@ -1489,7 +1527,7 @@
                 "https://www.tiktok.com/@aicegertonchapel"
             ]
         }
-    </script>
+  </script>
 </head>
 <body class="hm">
     <!-- Header Section -->
@@ -1512,6 +1550,8 @@
         <li><a href="/sermons.html">Sermons</a></li>
         <li><a href="/ministries.html">Ministries</a></li>
         <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/gallery.html">Gallery</a></li>
+        <li><a href="/news.html">News</a></li>
         <li><a href="/contact.html">Contact</a></li>
         <li><a class="donate-btn" href="/give.html" data-open-donate><i class="fas fa-donate" aria-hidden="true"></i> Donate</a></li>
       </ul>
@@ -1522,71 +1562,50 @@
 <main id="main">
 
     <!-- Hero carousel (ids and classes used by index-1.js are unchanged) -->
-    <section class="hero-carousel" aria-label="Welcome to AIC Egerton Chapel" aria-roledescription="carousel" tabindex="0">
-        <div class="hero-stage">
-            <div class="carousel-container" id="carouselContainer">
-                <div class="carousel-slide">
-                    <img src="/power.jpg" alt="Congregation worshipping during Sunday service at AIC Egerton Chapel" fetchpriority="high" decoding="async">
-                    <div class="slide-content">
-                        <span class="slide-eyebrow"><i class="fas fa-church" aria-hidden="true"></i> Welcome to AIC Egerton Chapel</span>
-                        <h1>GOD GIVES US POWER</h1>
-                        <p>Jesus is holy, loving, and worthy of all our worship and devotion...</p>
-                        <a href="/contact.html" class="btn-more">Plan Your Visit <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-                <div class="carousel-slide">
-                    <img src="/community.jpg" alt="Rev. Dr. William Chesaine Kipkoros preaching from the pulpit during Sunday service" decoding="async">
-                    <div class="slide-content">
-                        <span class="slide-eyebrow"><i class="fas fa-people-group" aria-hidden="true"></i> Fellowship &amp; growth</span>
-                        <h2>JOIN OUR COMMUNITY</h2>
-                        <p>Experience fellowship and spiritual growth with our vibrant community...</p>
-                        <a href="/ministries.html" class="btn-more">Explore Ministries <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-<div class="carousel-slide">
-    <img src="/family.jpg" alt="Members of the AIC Egerton Chapel family gathered together" loading="lazy" decoding="async">
-    <div class="slide-content">
-        <span class="slide-eyebrow"><i class="fas fa-clock" aria-hidden="true"></i> Every Sunday</span>
-        <h2>SUNDAY SERVICES</h2>
-        <p>Join us every Sunday for Spirit-filled worship and life-transforming sermons. First service at 7:00 AM, second service at 10:00 AM.</p>
-        <a href="#" class="btn-more btn-get-directions" target="_blank" rel="noopener noreferrer" aria-label="Get directions to AIC Egerton Chapel"><i class="fas fa-location-arrow" aria-hidden="true"></i> Get Directions</a>
-    </div>
-</div>
-                <div class="carousel-slide">
-                    <img src="/academy.jpg" alt="Young learners at Chapel Community Academy" loading="lazy" decoding="async">
-                    <div class="slide-content">
-                        <span class="slide-eyebrow"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Nurturing young hearts</span>
-                        <h2>Chapel Community Academy</h2>
-                        <p>Bring the young toddlers so that they can be nurtured the Christian way...</p>
-                        <a href="https://ecschools.netlify.app" class="btn-more">Join Us <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="carousel-controls">
-                <button type="button" class="carousel-control prev" aria-label="Previous slide"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                <button type="button" class="carousel-control next" aria-label="Next slide"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-            </div>
-            <div class="carousel-indicators" role="group" aria-label="Choose a slide">
-                <button type="button" data-carousel-slide="0" aria-label="Show slide 1" aria-current="true"></button>
-                <button type="button" data-carousel-slide="1" aria-label="Show slide 2" aria-current="false"></button>
-                <button type="button" data-carousel-slide="2" aria-label="Show slide 3" aria-current="false"></button>
-                <button type="button" data-carousel-slide="3" aria-label="Show slide 4" aria-current="false"></button>
-            </div>
-            <p class="aic-visually-hidden" id="heroSlideStatus" role="status" aria-live="polite"></p>
-        </div>
-        <!-- Floating Glassmorphic Events & Sermon Bubble Ticker -->
-        <div class="hero-floating-bubble" id="heroEventsBubble" aria-label="Upcoming Events and Announcements">
+<!-- New Hero Showcase: Center-Focus Scaling Carousel -->
+<section class="hero-showcase" aria-labelledby="hero-welcome-title">
+  <div class="hero-showcase-bg" aria-hidden="true"></div>
+  <div class="hero-showcase-overlay" aria-hidden="true"></div>
 
-            <div class="bubble-ticker-wrapper" id="bubbleTickerWrapper">
-                <div class="bubble-ticker-track" id="bubbleTickerTrack">
-                    <!-- Populated dynamically by initHeroEventsTicker() -->
-                </div>
-            </div>
-            <div class="bubble-details-popover" id="bubbleDetailsPopover" style="display: none;">
-                <div class="popover-content" id="popoverContent"></div>
-            </div>
-        </div>
-    </section>
+  <div class="hero-showcase-inner">
+    
+    <!-- Center-Focus Image Carousel -->
+    <!-- We use 7 items to ensure a seamless infinite loop -->
+    <div class="center-carousel" id="centerCarousel" aria-hidden="true">
+        <div class="carousel-item"><img src="/images/scprayer.jpeg" alt="" loading="lazy" decoding="async"></div>
+        <div class="carousel-item"><img src="/images/member1.jpeg" alt="" loading="lazy" decoding="async"></div>
+        <div class="carousel-item"><img src="/images/member2.jpeg" alt="" loading="lazy" decoding="async"></div>
+        <div class="carousel-item"><img src="/images/children.jpeg" alt="" loading="lazy" decoding="async"></div>
+        <div class="carousel-item"><img src="/images/choir.jpeg" alt="" loading="lazy" decoding="async"></div>
+        <div class="carousel-item"><img src="/images/service.jpeg" alt="" loading="lazy" decoding="async"></div>
+        <div class="carousel-item"><img src="/images/drumist.jpeg" alt="" loading="lazy" decoding="async"></div>
+        <div class="carousel-item"><img src="/images/rev.jpg" alt="" loading="eager" decoding="async"></div>
+      <div class="carousel-item"><img src="/images/pw.jpeg" alt="" loading="lazy" decoding="async"></div>
+    </div>
+
+    <!-- Welcome Text & CTA (Positioned safely below) -->
+    <div class="hero-welcome hero-text-section">
+      <span class="hero-eyebrow">
+        <i class="fas fa-church" aria-hidden="true"></i> Welcome Home
+      </span>
+      <h1 id="hero-welcome-title">Welcome to AIC Egerton Chapel</h1>
+      <p>
+        Come as you are. Whether you are visiting for the first time or returning home, 
+        you will find a warm family, heartfelt worship, and a Word that speaks to your season. 
+        We would love to meet you this Sunday.
+      </p>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-primary" href="/contact.html">
+          <i class="fas fa-location-arrow" aria-hidden="true"></i> Plan your visit
+        </a>
+        <a class="hero-btn hero-btn-ghost" href="/sermons.html">
+          <i class="fas fa-circle-play" aria-hidden="true"></i> Listen to a sermon
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
 
     <!-- Quick actions -->
     <section class="hm-quick" aria-label="Quick links">
@@ -1595,7 +1614,25 @@
         <a class="hm-qcard" href="/prayer-wall.html"><span class="hm-qicon"><i class="fas fa-hands-praying" aria-hidden="true"></i></span><span class="hm-qtext"><strong>Prayer Wall</strong><small>Share a request, pray with us</small></span><i class="fas fa-arrow-right hm-qarrow" aria-hidden="true"></i></a>
         <a class="hm-qcard" href="/give.html"><span class="hm-qicon"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i></span><span class="hm-qtext"><strong>Give</strong><small>Support the work of the church</small></span><i class="fas fa-arrow-right hm-qarrow" aria-hidden="true"></i></a>
     </section>
-
+    <section id="sermons">
+        <div class="hm-head" data-reveal>
+            <span class="hm-eyebrow"><i class="fas fa-book-bible" aria-hidden="true"></i> Be nourished</span>
+            <h2>Recent Sermons</h2>
+            <p class="sermon-intro">Be nourished with God's word. Listen, reflect, and grow spiritually.</p>
+        </div>
+    
+        <div id="sermons-container" class="sermons-list">
+            <!--CONTENT:INDEX_SERMONS:START--><article class="sermon-card"><div class="sermon-preview"><div class="sermon-preview-tag"><i class="fas fa-church" aria-hidden="true"></i><span>AIC Egerton</span></div><img src="https://images.ctfassets.net/em08252vzuh6/5W3Aq5I48GWsSBcCn5o3A7/68883881e4669d28e08b3b0f1119ec5d/image.png" alt="Trusting Jesus with Our Insufficiency sermon preview" width="640" height="360" loading="lazy" decoding="async"></div><div class="sermon-content"><div class="sermon-title-wrapper"><h3 class="sermon-card-title">Trusting Jesus with Our Insufficiency</h3></div><div class="sermon-meta"><div><strong>Preacher</strong><span>Rev. DR. William C Koros</span></div><div><strong>Date</strong><span>8 November 2026</span></div></div><p class="sermon-scripture-reference">Scripture: JOHN 6:1 - 13</p><div class="sermon-actions"><a class="sermon-download-link" href="https://assets.ctfassets.net/em08252vzuh6/2qYetMmegqVCKK9ZK69WXt/ff7b410f90d0eed65b04c65357191bde/AIC_EGERTON_CHAPEL_8th_November_2026.pptx" target="_blank" rel="noopener noreferrer" download="AIC EGERTON CHAPEL 8th November 2026.pptx"><i class="fas fa-download" aria-hidden="true"></i> Download</a></div></div></article><article class="sermon-card"><div class="sermon-preview"><div class="sermon-preview-tag"><i class="fas fa-church" aria-hidden="true"></i><span>AIC Egerton</span></div><div class="sermon-preview-placeholder">
+         <div class="sermon-placeholder-icon"><i class="fas fa-book-bible" aria-hidden="true"></i></div>
+         <span class="sermon-placeholder-label">Sunday Sermon</span>
+       </div></div><div class="sermon-content"><div class="sermon-title-wrapper"><h3 class="sermon-card-title">Knocked Down But Not Out</h3></div><div class="sermon-meta"><div><strong>Preacher</strong><span>Rev. DR. William C Koros</span></div><div><strong>Date</strong><span>1 November 2026</span></div></div><p class="sermon-scripture-reference">Scripture: ACTS 14:8 - 20</p><div class="sermon-actions"><a class="sermon-download-link" href="https://assets.ctfassets.net/em08252vzuh6/6FsD1j9Q820G92qQKERyqv/8b44dc93f9a4970e0e098808a61eb81c/AIC_EGERTON_CHAPEL_1st_November_2026.pptx" target="_blank" rel="noopener noreferrer" download="AIC EGERTON CHAPEL 1st November 2026.pptx"><i class="fas fa-download" aria-hidden="true"></i> Download</a></div></div></article><article class="sermon-card"><div class="sermon-preview"><div class="sermon-preview-tag"><i class="fas fa-church" aria-hidden="true"></i><span>AIC Egerton</span></div><img src="https://images.ctfassets.net/em08252vzuh6/7aZ4jpHYYODcLsZmVwW5Up/968efe7a8b6d826b68f0a6f1e4756240/image.png" alt="Is Your Faith Showing? sermon preview" width="640" height="360" loading="lazy" decoding="async"></div><div class="sermon-content"><div class="sermon-title-wrapper"><h3 class="sermon-card-title">Is Your Faith Showing?</h3></div><div class="sermon-meta"><div><strong>Preacher</strong><span>Rev. DR. William C Koros</span></div><div><strong>Date</strong><span>25 October 2026</span></div></div><p class="sermon-scripture-reference">Scripture: HEBREWS 13:1 - 8</p><div class="sermon-actions"><a class="sermon-download-link" href="https://assets.ctfassets.net/em08252vzuh6/EF7c1t0yRZZo8D9xwfH5D/87e79cbf4e619d3764103e68c2365607/AIC_EGERTON_CHAPEL_25th_October_2026__1_.pptx" target="_blank" rel="noopener noreferrer" download="AIC EGERTON CHAPEL 25th October 2026 (1).pptx"><i class="fas fa-download" aria-hidden="true"></i> Download</a></div></div></article><!--CONTENT:INDEX_SERMONS:END-->
+        </div>
+    
+        <div class="more-sermons">
+            <a href="/sermons.html" class="btn-more">More Sermons <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+    
     <section id="events" aria-labelledby="events-title">
         <div class="events-heading hm-head" data-reveal>
             <span class="hm-eyebrow"><i class="fas fa-calendar-days" aria-hidden="true"></i> Gather with us</span>
@@ -1634,24 +1671,6 @@ Inspired by Proverbs 1:5</p><div class="event-card-actions"><a class="event-remi
         </div>
     </div>
 
-    <section id="sermons">
-        <div class="hm-head" data-reveal>
-            <span class="hm-eyebrow"><i class="fas fa-book-bible" aria-hidden="true"></i> Be nourished</span>
-            <h2>Recent Sermons</h2>
-            <p class="sermon-intro">Be nourished with God's word. Listen, reflect, and grow spiritually.</p>
-        </div>
-
-        <div id="sermons-container" class="sermons-list">
-            <!--CONTENT:INDEX_SERMONS:START--><article class="sermon-card"><div class="sermon-preview"><div class="sermon-preview-tag"><i class="fas fa-church" aria-hidden="true"></i><span>AIC Egerton</span></div><img src="https://images.ctfassets.net/em08252vzuh6/5W3Aq5I48GWsSBcCn5o3A7/68883881e4669d28e08b3b0f1119ec5d/image.png" alt="Trusting Jesus with Our Insufficiency sermon preview" width="640" height="360" loading="lazy" decoding="async"></div><div class="sermon-content"><div class="sermon-title-wrapper"><h3 class="sermon-card-title">Trusting Jesus with Our Insufficiency</h3></div><div class="sermon-meta"><div><strong>Preacher</strong><span>Rev. DR. William C Koros</span></div><div><strong>Date</strong><span>8 November 2026</span></div></div><p class="sermon-scripture-reference">Scripture: JOHN 6:1 - 13</p><div class="sermon-actions"><a class="sermon-download-link" href="https://assets.ctfassets.net/em08252vzuh6/2qYetMmegqVCKK9ZK69WXt/ff7b410f90d0eed65b04c65357191bde/AIC_EGERTON_CHAPEL_8th_November_2026.pptx" target="_blank" rel="noopener noreferrer" download="AIC EGERTON CHAPEL 8th November 2026.pptx"><i class="fas fa-download" aria-hidden="true"></i> Download</a></div></div></article><article class="sermon-card"><div class="sermon-preview"><div class="sermon-preview-tag"><i class="fas fa-church" aria-hidden="true"></i><span>AIC Egerton</span></div><div class="sermon-preview-placeholder">
-         <div class="sermon-placeholder-icon"><i class="fas fa-book-bible" aria-hidden="true"></i></div>
-         <span class="sermon-placeholder-label">Sunday Sermon</span>
-       </div></div><div class="sermon-content"><div class="sermon-title-wrapper"><h3 class="sermon-card-title">Knocked Down But Not Out</h3></div><div class="sermon-meta"><div><strong>Preacher</strong><span>Rev. DR. William C Koros</span></div><div><strong>Date</strong><span>1 November 2026</span></div></div><p class="sermon-scripture-reference">Scripture: ACTS 14:8 - 20</p><div class="sermon-actions"><a class="sermon-download-link" href="https://assets.ctfassets.net/em08252vzuh6/6FsD1j9Q820G92qQKERyqv/8b44dc93f9a4970e0e098808a61eb81c/AIC_EGERTON_CHAPEL_1st_November_2026.pptx" target="_blank" rel="noopener noreferrer" download="AIC EGERTON CHAPEL 1st November 2026.pptx"><i class="fas fa-download" aria-hidden="true"></i> Download</a></div></div></article><article class="sermon-card"><div class="sermon-preview"><div class="sermon-preview-tag"><i class="fas fa-church" aria-hidden="true"></i><span>AIC Egerton</span></div><img src="https://images.ctfassets.net/em08252vzuh6/7aZ4jpHYYODcLsZmVwW5Up/968efe7a8b6d826b68f0a6f1e4756240/image.png" alt="Is Your Faith Showing? sermon preview" width="640" height="360" loading="lazy" decoding="async"></div><div class="sermon-content"><div class="sermon-title-wrapper"><h3 class="sermon-card-title">Is Your Faith Showing?</h3></div><div class="sermon-meta"><div><strong>Preacher</strong><span>Rev. DR. William C Koros</span></div><div><strong>Date</strong><span>25 October 2026</span></div></div><p class="sermon-scripture-reference">Scripture: HEBREWS 13:1 - 8</p><div class="sermon-actions"><a class="sermon-download-link" href="https://assets.ctfassets.net/em08252vzuh6/EF7c1t0yRZZo8D9xwfH5D/87e79cbf4e619d3764103e68c2365607/AIC_EGERTON_CHAPEL_25th_October_2026__1_.pptx" target="_blank" rel="noopener noreferrer" download="AIC EGERTON CHAPEL 25th October 2026 (1).pptx"><i class="fas fa-download" aria-hidden="true"></i> Download</a></div></div></article><!--CONTENT:INDEX_SERMONS:END-->
-        </div>
-
-        <div class="more-sermons">
-            <a href="/sermons.html" class="btn-more">More Sermons <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-        </div>
-    </section>
 
     <!-- About -->
     <section class="about" data-reveal>
@@ -1795,6 +1814,7 @@ Inspired by Proverbs 1:5</p><div class="event-card-actions"><a class="event-remi
   </div>
 </footer>
 <script type="module" src="/assets/js/content/content-cards.js"></script>
+<script src="/assets/js/news-notifier.js" defer></script>
 <!--CHROME:FOOTER:END-->
 
     <!-- Supabase CDN, Config & Dynamic Features -->

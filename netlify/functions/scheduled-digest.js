@@ -37,7 +37,7 @@ Contact Inquiries: ${(contacts.data || []).length} new
 Completed Giving:  KES ${totalPayments.toLocaleString('en-KE')} from ${(payments.data || []).length} transactions
 
 Log in to the admin dashboard to review details:
-https://aicegertonchapel.netlify.app/admin.html
+https://aicegertonchapel.org/admin.html
 
 — AIC Egerton Chapel automated system
 `.trim();

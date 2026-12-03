@@ -1,7 +1,7 @@
 /* Public browser configuration. Keep secrets in Netlify environment variables. */
 (function () {
   const defaults = {
-    siteUrl: "https://aicegertonchapel.netlify.app",
+    siteUrl: "https://aicegertonchapel.org",
     siteName: "AIC Egerton Chapel",
     contactEmail: "aicegertonchapel@gmail.com",
     whatsappNumber: "254799522418",

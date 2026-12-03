@@ -8,7 +8,7 @@ import {
 } from "../netlify/functions/sermons-rss.js";
 
 test("RSS XML escapes metadata and contains valid podcast channel metadata", () => {
-  const xml = emptyFeed("https://aicegertonchapel.netlify.app");
+  const xml = emptyFeed("https://aicegertonchapel.org");
   assert.match(xml, /<language>en-KE<\/language>/);
   assert.match(xml, /<itunes:owner>/);
   assert.match(xml, /<itunes:explicit>false<\/itunes:explicit>/);

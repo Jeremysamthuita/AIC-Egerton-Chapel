@@ -32,7 +32,7 @@ export const handler = async event => {
       const role = payload.role;
       const displayName = String(payload.displayName || '').trim().slice(0,120);
       if (!EMAIL.test(email) || !['editor','admin'].includes(role)) return response(event,400,{ok:false,error:'Enter a valid email and choose a role.'});
-      const invite = await fetch(`${auth.settings.baseUrl}/auth/v1/invite?redirect_to=${encodeURIComponent(`${process.env.URL || 'https://aicegertonchapel.netlify.app'}/admin/`)}`,{
+      const invite = await fetch(`${auth.settings.baseUrl}/auth/v1/invite?redirect_to=${encodeURIComponent(`${process.env.URL || 'https://aicegertonchapel.org'}/admin/`)}`,{
         method:'POST',headers:supabaseHeaders(auth.settings.serviceKey),
         body:JSON.stringify({email,data:{display_name:displayName}}),
         signal:AbortSignal.timeout(12000)
@@ -78,7 +78,7 @@ export const handler = async event => {
     if(payload.action==='reset_password'){
       const email=String(payload.email||'').trim().toLowerCase();
       if(!EMAIL.test(email))return response(event,400,{ok:false,error:'Enter a valid email address.'});
-      const reset=await fetch(`${auth.settings.baseUrl}/auth/v1/recover?redirect_to=${encodeURIComponent(`${process.env.URL || 'https://aicegertonchapel.netlify.app'}/admin/`)}`,{
+      const reset=await fetch(`${auth.settings.baseUrl}/auth/v1/recover?redirect_to=${encodeURIComponent(`${process.env.URL || 'https://aicegertonchapel.org'}/admin/`)}`,{
         method:'POST',headers:{apikey:process.env.SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({email}),signal:AbortSignal.timeout(10000)
       });
       if(!reset.ok)throw new Error(`Password reset returned HTTP ${reset.status}.`);

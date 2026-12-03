@@ -11,7 +11,7 @@ export function allowedOrigins() {
   return [...new Set([
     ...(process.env.ALLOWED_ORIGINS || '').split(',').map(value => value.trim()).filter(Boolean),
     process.env.URL,
-    'https://aicegertonchapel.netlify.app',
+    'https://aicegertonchapel.org',
     'http://localhost:8888',
     'http://127.0.0.1:8888'
   ].filter(Boolean).map(value => value.replace(/\/$/, '')))];

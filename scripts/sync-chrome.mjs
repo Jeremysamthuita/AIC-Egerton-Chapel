@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const headerTemplate = await readFile(path.join(root, 'partials', 'header.html'), 'utf8');
 const footerTemplate = await readFile(path.join(root, 'partials', 'footer.html'), 'utf8');
 const pages = (await readdir(root)).filter(file => file.endsWith('.html'));
-const origin = 'https://aicegertonchapel.netlify.app';
+const origin = 'https://aicegertonchapel.org';
 function withMarkers(html, kind, template, existingMarkup, include) {
   const start = `<!--CHROME:${kind}:START-->`;
   const end = `<!--CHROME:${kind}:END-->`;

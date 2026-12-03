@@ -176,6 +176,7 @@ export async function buildContentHtml() {
       html = replaceMarker(html, 'SERMONS', sermons.map(renderSermon).join('') ||
         '<p class="sermon-empty">No sermons are available yet. Please check back soon.</p>');
       html = replaceMarker(html, 'ABOUT_GALLERY', renderGallery(photos));
+      html = replaceMarker(html, 'GALLERY_PAGE', renderGallery(photos));
       html = replaceMarker(html, 'INDEX_GALLERY', renderIndexGallery(photos));
       html = replaceMarker(html, 'SERVICE_TIMES', renderServiceTimes(content('service_times')));
       html = replaceMarker(html, 'ANNOUNCEMENTS', renderAnnouncements(content('announcements')));

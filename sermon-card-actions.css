@@ -24,10 +24,10 @@
 }
 @keyframes sermonHighlight {
   0%, 60% {
-    box-shadow: 0 0 0 4px rgba(124, 58, 237, .45),
+    box-shadow: 0 0 0 4px rgba(163, 32, 32, .45),
                 0 12px 30px rgba(0, 0, 0, .15);
   }
-  100% { box-shadow: 0 8px 20px rgba(0, 0, 0, .1); }
+  100% { box-shadow: 0 4px 12px rgba(0, 0, 0, .05); }
 }
 
 /* ============================================================
@@ -45,7 +45,7 @@
   padding: 0;
   border: 1px solid rgba(255, 255, 255, .55);
   border-radius: 50%;
-  background: rgba(15, 23, 42, .55);
+  background: rgba(26, 26, 26, .65);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fff;
@@ -64,14 +64,14 @@
 }
 
 .sermon-preview-corner:hover {
-  background: #7c3aed;
-  border-color: #7c3aed;
+  background: #A32020;
+  border-color: #A32020;
   transform: scale(1.08);
-  box-shadow: 0 6px 18px rgba(124, 58, 237, .45);
+  box-shadow: 0 6px 18px rgba(163, 32, 32, .4);
 }
 
 .sermon-preview-corner:focus-visible {
-  outline: 3px solid #fbbf24;
+  outline: 3px solid #D4AF37;
   outline-offset: 2px;
   opacity: 1;
   transform: none;
@@ -92,7 +92,7 @@
   gap: 12px;
   padding-top: 12px;
   margin-top: auto;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #E5E7EB;
 }
 
 .sermon-action-icon {
@@ -120,14 +120,14 @@
 .sermon-action-icon:active { transform: translateY(0) scale(.96); }
 
 /* Colour-only differentiation */
-.sermon-action-icon--share            { color: #7c3aed; }
-.sermon-action-icon--share:hover      { color: #6d28d9; }
+.sermon-action-icon--share            { color: #A32020; }
+.sermon-action-icon--share:hover      { color: #801A1A; }
 
-.sermon-action-icon--download         { color: #475569; }
-.sermon-action-icon--download:hover   { color: #1e293b; }
+.sermon-action-icon--download         { color: #555555; }
+.sermon-action-icon--download:hover   { color: #1A1A1A; }
 
 .sermon-action-icon:focus-visible {
-  outline: 2px solid #fbbf24;
+  outline: 2px solid #D4AF37;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -142,10 +142,10 @@
   width: 100%;
   margin: 0 0 14px;
   padding: 10px 13px;
-  border: 1px solid rgba(124, 58, 237, .28);
+  border: 1px solid #E5E7EB;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(124, 58, 237, .09), rgba(225, 29, 72, .09));
-  color: #5b21b6;
+  background: #F8F9FA;
+  color: #333333;
   font: inherit;
   font-size: .85rem;
   font-weight: 700;
@@ -155,15 +155,15 @@
   transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 .sermon-scripture-reference.is-clickable:hover {
-  background: linear-gradient(135deg, rgba(124, 58, 237, .16), rgba(225, 29, 72, .16));
-  border-color: rgba(124, 58, 237, .45);
+  background: #F9F1D8;
+  border-color: #D4AF37;
   transform: translateY(-1px);
 }
 .sermon-scripture-reference.is-clickable:focus-visible {
-  outline: 3px solid #fbbf24;
+  outline: 3px solid #D4AF37;
   outline-offset: 2px;
 }
-.sermon-scripture-reference.is-clickable > i:first-child { color: #7c3aed; }
+.sermon-scripture-reference.is-clickable > i:first-child { color: #A32020; }
 .sermon-scripture-reference .scripture-chevron {
   margin-left: auto;
   font-size: .68rem;
@@ -181,9 +181,9 @@
   width: min(92vw, 420px);
   padding: 16px 18px;
   border-radius: 14px;
-  background: #0f172a;
+  background: #1A1A1A;
   color: #fff;
-  box-shadow: 0 18px 50px rgba(2, 6, 23, .45);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
   opacity: 0;
   transform: translate(-50%, 16px);
   transition: opacity 240ms ease, transform 240ms ease;
@@ -199,7 +199,7 @@
   margin-bottom: 10px;
   font-size: .9rem;
 }
-.share-preview-header i { color: #34d399; font-size: 1.1rem; }
+.share-preview-header i { color: #D4AF37; font-size: 1.1rem; }
 .share-preview-title {
   margin: 0 0 8px;
   font-size: 1rem;
@@ -223,7 +223,7 @@
 .share-preview-link {
   margin: 0;
   font-size: .78rem;
-  color: #a5b4fc;
+  color: #D4AF37;
   word-break: break-all;
 }
 
@@ -238,11 +238,11 @@
   max-width: min(92vw, 480px);
   padding: 13px 20px;
   border-radius: 999px;
-  background: #0f172a;
+  background: #1A1A1A;
   color: #fff;
   font-size: .9rem;
   font-weight: 600;
-  box-shadow: 0 14px 40px rgba(2, 6, 23, .4);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .4);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 20px);

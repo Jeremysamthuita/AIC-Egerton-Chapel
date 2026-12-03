@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 Disallow: /admin.html
 
-Sitemap: https://aicegertonchapel.netlify.app/sitemap.xml
+Sitemap: https://aicegertonchapel.org/sitemap.xml

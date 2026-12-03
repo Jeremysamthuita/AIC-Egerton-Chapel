@@ -1,32 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="preload" href="/content-snapshot.json" as="fetch" crossorigin>
-    <link rel="preconnect" href="https://cdn.contentful.com">
-    <link rel="preconnect" href="https://images.ctfassets.net">
-    <link rel="preconnect" href="https://assets.ctfassets.net">
-    <link rel="preconnect" href="https://tdtvktdqtkfdvucqlzlg.supabase.co">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <meta name="content-version" content="6ab1c28bb250c9a17fd386f45797df6b62f6333f519ba510572394467d3e4813">
-    <meta name="content-generated-at" content="2026-11-19T19:25:31.108Z">
-    <script defer src="/assets/js/content/content-bootstrap.js"></script>
-    <link rel="preconnect" href="https://www.google.com">
-    <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
-    <meta charset="UTF-8">
-    <meta property="og:image" content="https://aicegertonchapel.org/power.jpg">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="AIC Egerton Chapel - Sermons">
-    <meta name="description" content="Listen and read inspiring sermons from AIC Egerton Chapel. Stay connected with the word of God through powerful teachings and biblical messages by Rev Dr William Chesaine Kipkoros.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sermons - AIC Egerton Chapel</title>
-    <link rel="canonical" href="https://aicegertonchapel.org/sermons.html">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <meta name="theme-color" content="#7c3aed">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css">
-    <style>
+  <!-- 1. Encoding & viewport FIRST (browsers need this in first 1024 bytes) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 2. Speed: preconnect to every origin you will hit -->
+  <link rel="preconnect" href="https://cdn.contentful.com">
+  <link rel="preconnect" href="https://images.ctfassets.net">
+  <link rel="preconnect" href="https://assets.ctfassets.net">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://tdtvktdqtkfdvucqlzlg.supabase.co">
+  <link rel="preconnect" href="https://www.google.com">
+  <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
+
+  <!-- 3. Preload content snapshot (single biggest speed win) -->
+  <link rel="preload" href="/content-snapshot.json" as="fetch" crossorigin>
+  <script defer src="/assets/js/content/content-bootstrap.js"></script>
+
+  <!-- 4. Primary SEO -->
+  <title>Sermons - AIC Egerton Chapel</title>
+  <meta name="description" content="Listen and read inspiring sermons from AIC Egerton Chapel. Stay connected with the word of God through powerful teachings and biblical messages by Rev Dr William Chesaine Kipkoros.">
+  <link rel="canonical" href="https://aicegertonchapel.org/sermons.html">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#7c3aed">
+
+  <!-- 5. Content freshness -->
+  <meta name="content-version" content="6ab1c28bb250c9a17fd386f45797df6b62f6333f519ba510572394467d3e4813">
+  <meta name="content-generated-at" content="2026-11-19T19:25:31.108Z">
+
+  <!-- 6. Icons / PWA -->
+  <link rel="icon" type="image/jpeg" href="/church%20banner.jpg">
+  <link rel="apple-touch-icon" href="/logo.jpg">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- 7. Open Graph (Facebook, WhatsApp, LinkedIn, Telegram) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AIC Egerton Chapel">
+  <meta property="og:locale" content="en_KE">
+  <meta property="og:url" content="https://aicegertonchapel.org/sermons.html">
+  <meta property="og:title" content="Sermons & Bible Teaching — AIC Egerton Chapel">
+  <meta property="og:description" content="Listen and read inspiring sermons from AIC Egerton Chapel. Stay connected with the word of God through powerful teachings and biblical messages by Rev Dr William Chesaine Kipkoros.">
+  <meta property="og:image" content="https://aicegertonchapel.org/og-sermons.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sermons & Bible Teaching — AIC Egerton Chapel">
+  <meta property="og:image:type" content="image/jpeg">
+
+  <!-- 8. Twitter / X (falls back to OG, but explicit = better rendering) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sermons & Bible Teaching — AIC Egerton Chapel">
+  <meta name="twitter:description" content="Listen and read inspiring sermons from AIC Egerton Chapel. Stay connected with the word of God through powerful teachings and biblical messages by Rev Dr William Chesaine Kipkoros.">
+  <meta name="twitter:image" content="https://aicegertonchapel.org/power.jpg">
+  <meta name="twitter:image:alt" content="Sermons & Bible Teaching — AIC Egerton Chapel">
+
+  <!-- 9. Stylesheets: base first, then nav, then page -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site-chrome.css">
+  <link rel="stylesheet" href="/nav-modern.css">
+  <link rel="stylesheet" href="/sermon-cards.css">
+  <link rel="stylesheet" href="/sermons-toolbar.css">
+  <link rel="stylesheet" href="/sermon-card-actions.css">
+  <style>
         /* General Styles */
-        * {
+        *{
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -1102,14 +1142,10 @@
                 min-width: 100%;
             }
         }
-    </style>
-    <link rel="stylesheet" href="/site-chrome.css">
-    <link rel="stylesheet" href="/sermon-cards.css">
-    <link rel="stylesheet" href="/sermons-toolbar.css">
-    <link rel="stylesheet" href="/nav-modern.css">
-    <link rel="stylesheet" href="/nav-modern.css">
-    <link rel="stylesheet" href="/sermon-card-actions.css">
-    
+  </style>
+
+  <!-- 10. Scripts: all deferred -->
+  <script src="/nav-modern.js" defer></script>
 </head>
 <body>
     
@@ -1133,6 +1169,8 @@
         <li><a href="/sermons.html" class="active" aria-current="page">Sermons</a></li>
         <li><a href="/ministries.html">Ministries</a></li>
         <li><a href="/projects.html">Projects</a></li>
+        <li><a href="/gallery.html">Gallery</a></li>
+        <li><a href="/news.html">News</a></li>
         <li><a href="/contact.html">Contact</a></li>
         <li><a class="donate-btn" href="/give.html" data-open-donate><i class="fas fa-donate" aria-hidden="true"></i> Donate</a></li>
       </ul>
@@ -1443,6 +1481,7 @@
   </div>
 </footer>
 <script type="module" src="/assets/js/content/content-cards.js"></script>
+<script src="/assets/js/news-notifier.js" defer></script>
 <!--CHROME:FOOTER:END-->
 
     <!-- Supabase CDN, Master Config & Dynamic Features -->

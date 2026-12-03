@@ -48,7 +48,7 @@ async function latestSermonUpdatedAt() {
 }
 
 export const handler = async () => {
-  const siteUrl = (process.env.URL || "https://aicegertonchapel.netlify.app").replace(/\/+$/, "");
+  const siteUrl = (process.env.URL || "https://aicegertonchapel.org").replace(/\/+$/, "");
   const today = new Date().toISOString().slice(0, 10);
   let archiveLastmod = today;
   try {

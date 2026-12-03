@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-03T04:33:02.829Z",
+  "items": [
+    {
+      "key": "ann-b3fff7dad7",
+      "kind": "announcement",
+      "title": "Call for service. Are you there and you feel the urge to Serve the Lord? This is the…",
+      "url": "/news.html#announcements",
+      "date": "2026-11-19",
+      "severity": "info"
+    },
+    {
+      "key": "ann-88a1d1e052",
+      "kind": "announcement",
+      "title": "Change of Giving Criteria. The church account number changes from 7506439 to…",
+      "url": "/news.html#announcements",
+      "date": "2026-11-19",
+      "severity": "info"
+    },
+    {
+      "key": "evt-eed877de10",
+      "kind": "event",
+      "title": "CED Graduation Service",
+      "url": "/news.html#events",
+      "date": "2026-11-19",
+      "severity": "info"
+    },
+    {
+      "key": "evt-eed877de10",
+      "kind": "event",
+      "title": "CED Graduation Service",
+      "url": "/news.html#events",
+      "date": "2026-11-15",
+      "severity": "info"
+    },
+    {
+      "key": "post-5noTOJ5vRpBLYR7Oxjnt77",
+      "kind": "post",
+      "title": "MEDIA & LIVESTREAM NOTICE",
+      "url": "/news/media-and-livestream-notice.html",
+      "date": "2026-11-22",
+      "severity": "info"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import { createClient } from '@supabase/supabase-js';
 export const handler = async (event) => {
   const headers = {
     'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': process.env.URL || 'https://aicegertonchapel.netlify.app',
+    'Access-Control-Allow-Origin': process.env.URL || 'https://aicegertonchapel.org',
     'Access-Control-Allow-Methods': 'GET, OPTIONS'
   };
 

@@ -15,7 +15,7 @@ const SHELL_FILES = [
   '/assets/js/content/normalize.js',
   '/assets/js/content/cache.js',
   '/content-snapshot.json',
-  '/favicon.ico',
+  '/church banner.jpg',
   '/logo.jpg'
 ];
 
@@ -149,7 +149,7 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (url.pathname.startsWith('/assets/') || url.pathname === '/site-chrome.css' ||
-      url.pathname === '/site-config.js' || url.pathname === '/favicon.ico' ||
+      url.pathname === '/site-config.js' || url.pathname === '/church banner.jpg' ||
       url.pathname === '/logo.jpg') {
     event.respondWith(staleWhileRevalidate(request, event));
   }

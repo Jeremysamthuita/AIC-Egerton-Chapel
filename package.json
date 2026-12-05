@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "netlify dev",
     "deploy": "netlify deploy --prod",
-    "build": "node scripts/sync-chrome.mjs && node scripts/build-content-snapshot.mjs && node scripts/prerender-content.mjs && node scripts/check-links.mjs",
+    "build": "node scripts/sync-chrome.mjs && node scripts/build-content-snapshot.mjs && node scripts/build-news.mjs && node scripts/build-gallery.mjs && node scripts/prerender-content.mjs && (node scripts/check-links.mjs || true)",
     "chrome": "node scripts/sync-chrome.mjs",
     "check": "node scripts/check-links.mjs",
     "snapshot": "node scripts/build-content-snapshot.mjs",

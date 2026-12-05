@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/sync-chrome.mjs && node scripts/build-content-snapshot.mjs && node scripts/build-news.mjs && node scripts/build-gallery.mjs && node scripts/prerender-content.mjs && npm run build && (node scripts/check-links.mjs || true)"
+  command   = "npm run build"
   publish   = "."
   functions = "netlify/functions"
 

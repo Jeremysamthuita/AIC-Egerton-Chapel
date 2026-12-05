@@ -9,7 +9,10 @@ const STATIC_PATHS = [
   "/about.html",
   "/contact.html",
   "/ministries.html",
+  "/projects.html",
   "/sermons.html",
+  "/gallery.html",
+  "/news.html",
   "/live.html",
   "/prayer-wall.html",
   "/give.html",
@@ -17,10 +20,27 @@ const STATIC_PATHS = [
   "/accessibility.html"
 ];
 
+// Always the canonical production origin. Netlify's URL variable can be the old
+// netlify.app address, which is exactly what must never appear in the sitemap.
+const SITE_ORIGIN = (process.env.SITE_ORIGIN || "https://aicegertonchapel.org").replace(/\/+$/, "");
+
 function escapeXml(value) {
   return String(value).replace(/[<>&'"]/g, character => ({
     "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", "\"": "&quot;"
   }[character]));
+}
+
+// news-index.json is written by scripts/build-news.mjs at build time.
+async function newsPosts() {
+  try {
+    const response = await fetch(`${SITE_ORIGIN}/news-index.json`, {signal: AbortSignal.timeout(2500)});
+    if (!response.ok) return [];
+    const posts = await response.json();
+    return Array.isArray(posts) ? posts.filter(post => post && /^[a-z0-9-]+$/.test(post.slug || "")) : [];
+  } catch (error) {
+    console.error("Sitemap could not read news-index.json.", error.message);
+    return [];
+  }
 }
 
 async function latestSermonUpdatedAt() {
@@ -48,7 +68,7 @@ async function latestSermonUpdatedAt() {
 }
 
 export const handler = async () => {
-  const siteUrl = (process.env.URL || "https://aicegertonchapel.org").replace(/\/+$/, "");
+  const siteUrl = SITE_ORIGIN;
   const today = new Date().toISOString().slice(0, 10);
   let archiveLastmod = today;
   try {
@@ -68,10 +88,20 @@ export const handler = async () => {
     }
   }
 
-  const urls = STATIC_PATHS.map(path => {
-    const lastmod = path === "/sermons.html" ? archiveLastmod : today;
-    return `<url><loc>${escapeXml(siteUrl + path)}</loc><lastmod>${lastmod}</lastmod></url>`;
-  }).join("");
+  const posts = await newsPosts();
+  const newsLastmod = posts.length
+    ? posts.map(post => post.updated || post.date).sort().pop()
+    : today;
+  const entries = [
+    ...STATIC_PATHS.map(path => ({
+      path,
+      lastmod: path === "/sermons.html" ? archiveLastmod : path === "/news.html" ? newsLastmod : today
+    })),
+    ...posts.map(post => ({path: `/news/${post.slug}.html`, lastmod: post.updated || post.date || today}))
+  ];
+  const urls = entries
+    .map(({path, lastmod}) => `<url><loc>${escapeXml(siteUrl + path)}</loc><lastmod>${lastmod}</lastmod></url>`)
+    .join("");
   return {
     statusCode: 200,
     headers: {

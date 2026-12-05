@@ -1,5 +1,5 @@
 [build]
-command = "node scripts/sync-chrome.mjs && node scripts/build-content-snapshot.mjs && node scripts/prerender-content.mjs && node scripts/build-news.mjs && (node scripts/check-links.mjs || true)"
+  command = "node scripts/sync-chrome.mjs && node scripts/build-content-snapshot.mjs && node scripts/build-news.mjs && node scripts/build-gallery.mjs && node scripts/prerender-content.mjs && (node scripts/check-links.mjs && npm run build || true)"
   publish   = "."
   functions = "netlify/functions"
 
@@ -9,11 +9,6 @@ command = "node scripts/sync-chrome.mjs && node scripts/build-content-snapshot.m
 [build.environment]
   NODE_VERSION = "20"
 
- [[redirects]]
-  from = "https://aicegertonchapel.netlify.app/*"
-  to = "https://aicegertonchapel.org/:splat"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/index.html"
@@ -208,3 +203,33 @@ command = "node scripts/sync-chrome.mjs && node scripts/build-content-snapshot.m
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store, max-age=0"
     X-Frame-Options = "DENY"
+
+[[redirects]]
+  from = "/netlify/functions/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README*"
+  to = "/404.html"
+  status = 404
+  force = true

@@ -2,7 +2,7 @@
 
 Static multi-page site for AIC Egerton Chapel, hosted on Netlify. Contentful and Supabase provide cooperating editorial sources; Supabase also handles transactional data and authentication. Netlify Functions handle server-side forms, CMS reconciliation, feeds, sitemaps and optional payment operations. No frontend secret keys are used.
 
-**Production URL:** <https://aicegertonchapel.netlify.app>
+**Production URL:** <https://aicegertonchapel.org>
 
 ## Pages
 
